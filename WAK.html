@@ -1,0 +1,1879 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WAK69 PLATINUM | Luxury Spin & Roll Arena</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              950: '#07080c',
+              900: '#0d0f17',
+              800: '#141824',
+              700: '#1d2233',
+            },
+            gold: {
+              300: '#fde68a',
+              400: '#fbbf24',
+              500: '#f59e0b',
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #07080c;
+      background-image: 
+        radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 85% 10%, rgba(217, 119, 6, 0.08) 0%, transparent 35%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    /* Gold Metallic Text & Gradients */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 45%, #fde047 75%, #b45309 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bg-gold-gradient {
+      background: linear-gradient(135deg, #fbbf24 0%, #d97706 100%);
+    }
+
+    .bg-gold-gradient:hover {
+      background: linear-gradient(135deg, #fcd34d 0%, #f59e0b 100%);
+    }
+
+    .glass-card {
+      background: rgba(20, 24, 36, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(251, 191, 36, 0.18);
+      box-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-card-gold {
+      background: linear-gradient(160deg, rgba(29, 34, 51, 0.92) 0%, rgba(13, 15, 23, 0.96) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.35);
+      box-shadow: 0 0 28px rgba(245, 158, 11, 0.12), inset 0 1px 0 rgba(254, 240, 138, 0.2);
+    }
+
+    /* Running Marquee */
+    @keyframes marquee {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marquee 34s linear infinite;
+    }
+
+    .animate-marquee:hover {
+      animation-play-state: paused;
+    }
+
+    /* Wheel Pointer Bounce */
+    @keyframes pointerTick {
+      0% { transform: translateX(-50%) rotate(0deg); }
+      40% { transform: translateX(-50%) rotate(-24deg); }
+      100% { transform: translateX(-50%) rotate(0deg); }
+    }
+
+    .pointer-tick {
+      animation: pointerTick 0.16s ease-out;
+    }
+
+    /* Custom Range Slider for Platinum Roll */
+    input[type="range"].platinum-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 14px;
+      border-radius: 999px;
+      background: transparent;
+      outline: none;
+      cursor: pointer;
+      position: relative;
+      z-index: 20;
+    }
+
+    input[type="range"].platinum-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 60%, #b45309 100%);
+      border: 3px solid #07080c;
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.85);
+      cursor: grab;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].platinum-slider::-webkit-slider-thumb:active {
+      cursor: grabbing;
+      transform: scale(1.15);
+    }
+
+    input[type="range"].platinum-slider::-moz-range-thumb {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fef08a 0%, #f59e0b 60%, #b45309 100%);
+      border: 3px solid #07080c;
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.85);
+      cursor: grab;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #0d0f17;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2e354d;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #f59e0b;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { box-shadow: 0 0 15px rgba(245, 158, 11, 0.25); }
+      50% { box-shadow: 0 0 28px rgba(245, 158, 11, 0.55); }
+    }
+    .glow-pulse {
+      animation: pulseGlow 2.5s infinite;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col pb-24 md:pb-10 select-none">
+
+  <!-- TOP RUNNING MARQUEE TICKER -->
+  <div class="bg-obsidian-950 border-b border-amber-500/20 py-1.5 overflow-hidden text-xs">
+    <div class="animate-marquee flex items-center gap-8 text-slate-300">
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <strong class="text-amber-400">LIVE JACKPOT:</strong> Member <span class="text-white font-semibold">Rizky***88</span> menang <span class="text-emerald-400 font-mono font-bold">Rp 2.500.000</span> di Lucky Spin (25x)!
+      </span>
+      <span class="text-amber-500/40">✦</span>
+      <span>
+        <strong class="text-amber-400">INFO PROMO:</strong> Deposit QRIS & E-Wallet otomatis masuk dalam <span class="text-white font-semibold">1 Detik</span> + Ekstra Bonus Harian 10%!
+      </span>
+      <span class="text-amber-500/40">✦</span>
+      <span>
+        <strong class="text-amber-400">PLATINUM ROLL:</strong> Member <span class="text-white font-semibold">Sulta***99</span> tembus multiplier <span class="text-emerald-400 font-mono font-bold">9.80x</span> (Roll Under 10)!
+      </span>
+      <span class="text-amber-500/40">✦</span>
+      <span>
+        <strong class="text-amber-400">VIP LOUNGE:</strong> Withdraw tanpa batas harian — Saldo demo dapat di-reset kapan saja di pojok atas.
+      </span>
+      <!-- Duplicate for seamless loop -->
+      <span class="text-amber-500/40">✦</span>
+      <span class="flex items-center gap-1.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span>
+        <strong class="text-amber-400">LIVE JACKPOT:</strong> Member <span class="text-white font-semibold">Rizky***88</span> menang <span class="text-emerald-400 font-mono font-bold">Rp 2.500.000</span> di Lucky Spin (25x)!
+      </span>
+      <span class="text-amber-500/40">✦</span>
+      <span>
+        <strong class="text-amber-400">INFO PROMO:</strong> Deposit QRIS & E-Wallet otomatis masuk dalam <span class="text-white font-semibold">1 Detik</span> + Ekstra Bonus Harian 10%!
+      </span>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER (WAK69 PLATINUM STYLE) -->
+  <header class="sticky top-0 z-40 bg-obsidian-900/90 backdrop-blur-xl border-b border-amber-500/25 shadow-lg">
+    <div class="max-w-6xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+      <!-- Brand Logo -->
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gold-gradient p-[1.5px] shadow-md shadow-amber-500/20 flex-shrink-0">
+          <div class="w-full h-full bg-obsidian-950 rounded-[10px] flex items-center justify-center">
+            <svg class="w-6 h-6 text-amber-400" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
+            </svg>
+          </div>
+        </div>
+        <div>
+          <div class="flex items-center gap-1.5">
+            <span class="font-display font-black text-base sm:text-xl tracking-wider text-gold-gradient">WAK69</span>
+            <span class="px-1.5 py-0.5 text-[10px] font-extrabold tracking-widest uppercase rounded bg-amber-500/20 text-amber-300 border border-amber-400/40">PLATINUM</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-slate-400">
+            <span class="inline-flex items-center gap-1 text-amber-400 font-semibold">
+              <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
+              VIP DIAMOND
+            </span>
+            <span>•</span>
+            <span class="text-emerald-400 font-medium">Server Online</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Controls: Balance, Sound, Deposit & Withdraw -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <!-- Sound Toggle Button -->
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Suara Efek" class="h-11 w-11 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700/80 flex items-center justify-center text-amber-400 transition active:scale-95">
+          <svg id="soundOnIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+          </svg>
+          <svg id="soundOffIcon" class="w-5 h-5 hidden text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/>
+          </svg>
+        </button>
+
+        <!-- Balance Pill -->
+        <div class="h-11 px-3 sm:px-4 rounded-xl bg-obsidian-950 border border-amber-500/35 flex items-center gap-2.5 shadow-inner">
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none mb-0.5">Saldo Platinum</div>
+            <div id="headerBalance" class="font-mono font-extrabold text-sm sm:text-base text-amber-400 leading-none">Rp 250.000</div>
+          </div>
+          <button onclick="resetDemoBalance()" title="Reset Saldo Awal Rp 250.000" class="p-1.5 rounded-lg bg-obsidian-800 hover:bg-amber-500/20 text-slate-400 hover:text-amber-300 transition active:scale-90">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Desktop Deposit & Withdraw Buttons (44px height) -->
+        <div class="hidden sm:flex items-center gap-2">
+          <button onclick="openCashierModal('deposit')" class="h-11 px-4 rounded-xl bg-gold-gradient text-obsidian-950 font-extrabold text-xs tracking-wider uppercase shadow-lg shadow-amber-500/25 flex items-center gap-1.5 transition transform active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            DEPOSIT
+          </button>
+          <button onclick="openCashierModal('withdraw')" class="h-11 px-4 rounded-xl bg-obsidian-800 hover:bg-obsidian-700 text-amber-300 border border-amber-500/40 font-bold text-xs tracking-wider uppercase flex items-center gap-1.5 transition transform active:scale-95">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+            WITHDRAW
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-6xl w-full mx-auto px-3 sm:px-6 pt-4 sm:pt-6 flex-1 space-y-5">
+
+    <!-- COMPACT PROMO BANNER -->
+    <section class="glass-card-gold rounded-2xl p-3.5 sm:p-5 relative overflow-hidden flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3.5">
+      <div class="relative z-10 space-y-1">
+        <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
+          <span>👑 Event Eksklusif WAK69 Platinum</span>
+        </div>
+        <h1 class="text-lg sm:text-2xl font-extrabold text-white tracking-tight">
+          Putar Roda Jackpot <span class="text-gold-gradient">25x</span> & Roll Angka Instan!
+        </h1>
+        <p class="text-xs sm:text-sm text-slate-300 max-w-xl">
+          Nikmati transaksi kilat via <span class="text-amber-300 font-semibold">QRIS Instan, DANA, GoPay, OVO & Bank Lokal</span> dengan klaim bonus harian 10% setiap deposit.
+        </p>
+      </div>
+      <div class="relative z-10 flex items-center gap-2.5 w-full sm:w-auto">
+        <button onclick="openCashierModal('deposit')" class="flex-1 sm:flex-initial h-11 px-5 rounded-xl bg-gold-gradient text-obsidian-950 font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-lg shadow-amber-500/25 transition active:scale-95 whitespace-nowrap">
+          + Isi Saldo Instan
+        </button>
+        <button onclick="openCashierModal('history')" class="h-11 px-4 rounded-xl bg-obsidian-800/90 hover:bg-obsidian-700 border border-slate-600/60 text-slate-200 font-semibold text-xs sm:text-sm transition active:scale-95 whitespace-nowrap">
+          Riwayat
+        </button>
+      </div>
+      <!-- Decorative Glow -->
+      <div class="absolute -right-10 -bottom-12 w-48 h-48 rounded-full bg-amber-500/15 blur-2xl pointer-events-none"></div>
+    </section>
+
+    <!-- GAME MODE SWITCHER TABS -->
+    <div class="grid grid-cols-2 sm:flex sm:inline-flex p-1.5 rounded-2xl bg-obsidian-900 border border-slate-800 gap-1.5 w-full sm:w-auto">
+      <button id="tabSpinBtn" onclick="switchGameTab('spin')" class="h-11 px-5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition bg-gold-gradient text-obsidian-950 shadow-md">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        Lucky Spin Platinum
+      </button>
+      <button id="tabRollBtn" onclick="switchGameTab('roll')" class="h-11 px-5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition text-slate-300 hover:text-white hover:bg-obsidian-800">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/>
+        </svg>
+        Platinum Roll 1–100
+      </button>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- GAME 1: LUCKY SPIN PLATINUM                               -->
+    <!-- ========================================================= -->
+    <section id="gameSpinSection" class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      
+      <!-- Wheel Arena (Left 7 cols) -->
+      <div class="lg:col-span-7 glass-card rounded-3xl p-4 sm:p-6 flex flex-col items-center justify-center relative overflow-hidden">
+        <div class="w-full flex items-center justify-between mb-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Roda Keberuntungan VIP
+          </span>
+          <span class="text-xs text-slate-400 font-mono">Max Win: <strong class="text-amber-300">25.0x</strong></span>
+        </div>
+
+        <!-- Wheel Container -->
+        <div class="relative w-full max-w-[330px] sm:max-w-[380px] aspect-square flex items-center justify-center my-2">
+          <!-- Outer Decorative Gold Ring -->
+          <div class="absolute inset-0 rounded-full border-[6px] border-amber-500/40 shadow-[0_0_45px_rgba(245,158,11,0.25)] pointer-events-none"></div>
+          
+          <!-- Top Flapper Pointer -->
+          <div id="wheelPointer" class="absolute -top-3 left-1/2 -translate-x-1/2 z-30 drop-shadow-[0_4px_10px_rgba(0,0,0,0.85)] origin-top">
+            <svg width="38" height="46" viewBox="0 0 38 46" fill="none">
+              <path d="M19 46L3.5 14C1.2 9.2 4.7 3 10 3H28C33.3 3 36.8 9.2 34.5 14L19 46Z" fill="url(#pointerGold)" stroke="#07080c" stroke-width="2.5"/>
+              <circle cx="19" cy="12" r="4" fill="#07080c"/>
+              <defs>
+                <linearGradient id="pointerGold" x1="19" y1="3" x2="19" y2="46" gradientUnits="userSpaceOnUse">
+                  <stop stop-color="#FEF08A"/>
+                  <stop offset="0.5" stop-color="#F59E0B"/>
+                  <stop offset="1" stop-color="#B45309"/>
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <!-- Canvas Wheel -->
+          <canvas id="spinWheelCanvas" class="w-full h-full rounded-full"></canvas>
+
+          <!-- Center Spin Hub Button -->
+          <button id="centerSpinBtn" onclick="triggerSpin()" class="absolute z-20 w-20 h-20 sm:w-24 sm:h-24 rounded-full bg-gold-gradient p-1 shadow-[0_0_25px_rgba(245,158,11,0.7)] active:scale-95 transition cursor-pointer group">
+            <div class="w-full h-full rounded-full bg-obsidian-950 border-2 border-amber-300/60 flex flex-col items-center justify-center group-hover:bg-obsidian-900 transition">
+              <span class="font-display font-black text-sm sm:text-base tracking-wider text-gold-gradient">SPIN</span>
+              <span class="text-[9px] font-bold text-amber-400/80 uppercase tracking-widest">PUTAR</span>
+            </div>
+          </button>
+        </div>
+
+        <!-- Spin Result Notification Banner -->
+        <div id="spinResultBanner" class="w-full mt-3 py-2.5 px-4 rounded-xl bg-obsidian-950/90 border border-slate-800 text-center text-xs sm:text-sm font-semibold text-slate-300 transition-all">
+          Pilih nominal taruhan dan tekan <span class="text-amber-400 font-bold">PUTAR RODA</span>!
+        </div>
+      </div>
+
+      <!-- Spin Control Panel (Right 5 cols) -->
+      <div class="lg:col-span-5 glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h2 class="font-bold text-base sm:text-lg text-white">Panel Taruhan Spin</h2>
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <span class="text-xs font-semibold text-slate-300">Auto-Spin</span>
+            <input type="checkbox" id="autoSpinToggle" class="sr-only peer" onchange="handleAutoSpinToggle()">
+            <div class="w-10 h-5 bg-obsidian-950 border border-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-obsidian-950 after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-slate-400 peer-checked:after:bg-obsidian-950 after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-amber-400 relative"></div>
+          </label>
+        </div>
+
+        <!-- Bet Amount Input -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400 font-medium">Nominal Taruhan (Rp)</span>
+            <span class="text-slate-400">Min: <span class="text-slate-200 font-mono">Rp 5.000</span></span>
+          </div>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono font-bold text-amber-400 text-sm">Rp</span>
+            <input id="spinBetInput" type="number" min="5000" step="5000" value="10000" class="w-full h-12 pl-10 pr-4 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-amber-400 font-mono font-bold text-white text-base outline-none transition" />
+          </div>
+
+          <!-- Quick Bet Chips -->
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 pt-1">
+            <button onclick="setSpinBet(10000)" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-xs font-mono font-bold text-slate-200 transition active:scale-95">10K</button>
+            <button onclick="setSpinBet(25000)" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-xs font-mono font-bold text-slate-200 transition active:scale-95">25K</button>
+            <button onclick="setSpinBet(50000)" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-xs font-mono font-bold text-slate-200 transition active:scale-95">50K</button>
+            <button onclick="setSpinBet(100000)" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-xs font-mono font-bold text-slate-200 transition active:scale-95">100K</button>
+            <button onclick="adjustSpinBet(0.5)" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-amber-500/30 text-xs font-mono font-bold text-amber-300 transition active:scale-95">1/2</button>
+            <button onclick="setSpinBetMax()" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-amber-500/30 text-xs font-mono font-bold text-amber-300 transition active:scale-95">MAX</button>
+          </div>
+        </div>
+
+        <!-- Multiplier Legend -->
+        <div class="bg-obsidian-950/80 rounded-2xl p-3 border border-slate-800/90 space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Tabel Hadiah Segmen Roda</div>
+          <div class="grid grid-cols-4 gap-1.5 text-center font-mono text-xs">
+            <div class="py-1.5 rounded-lg bg-amber-500/20 border border-amber-400/50 text-amber-300 font-extrabold">25x</div>
+            <div class="py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 font-bold">10x</div>
+            <div class="py-1.5 rounded-lg bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 font-bold">5x</div>
+            <div class="py-1.5 rounded-lg bg-sky-500/10 border border-sky-500/30 text-sky-300 font-bold">3x</div>
+            <div class="py-1.5 rounded-lg bg-slate-800/80 text-slate-200 font-semibold">2x</div>
+            <div class="py-1.5 rounded-lg bg-slate-800/80 text-slate-200 font-semibold">1.5x</div>
+            <div class="py-1.5 rounded-lg bg-slate-800/80 text-slate-200 font-semibold">1.2x</div>
+            <div class="py-1.5 rounded-lg bg-rose-500/15 border border-rose-500/30 text-rose-400 font-semibold">0x</div>
+          </div>
+        </div>
+
+        <!-- Main Spin CTA -->
+        <button id="spinActionBtn" onclick="triggerSpin()" class="w-full h-13 py-3.5 rounded-2xl bg-gold-gradient text-obsidian-950 font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-lg shadow-amber-500/30 transition transform active:scale-[0.98] glow-pulse">
+          PUTAR RODA SEKARANG
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- GAME 2: PLATINUM ROLL 1-100                               -->
+    <!-- ========================================================= -->
+    <section id="gameRollSection" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      
+      <!-- Roll Arena (Left 7 cols) -->
+      <div class="lg:col-span-7 glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold uppercase tracking-wider text-amber-400 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            Platinum Roll 1–100
+          </span>
+          <span class="text-xs text-slate-400">RTP <strong class="text-emerald-400 font-mono">98.0%</strong></span>
+        </div>
+
+        <!-- Recent Roll History Chips -->
+        <div class="flex items-center gap-1.5 overflow-x-auto pb-1" id="recentRollChips">
+          <span class="text-[11px] text-slate-500 italic">Belum ada riwayat roll sesi ini...</span>
+        </div>
+
+        <!-- Big Digital Number Display -->
+        <div class="relative py-6 sm:py-8 rounded-2xl bg-obsidian-950 border border-amber-500/25 flex flex-col items-center justify-center shadow-inner overflow-hidden">
+          <div class="text-[11px] uppercase tracking-widest text-slate-400 mb-1">Hasil Angka Keluar</div>
+          <div id="rollBigNumber" class="font-mono font-extrabold text-5xl sm:text-7xl tracking-tight text-white transition-colors duration-200">
+            50.00
+          </div>
+          <div id="rollStatusBadge" class="mt-2 px-3 py-1 rounded-full text-xs font-bold bg-slate-800/80 text-slate-400">
+            Atur target & tekan ROLL ANGKA
+          </div>
+        </div>
+
+        <!-- Visual 0-100 Slider & Win/Lose Zone Bar -->
+        <div class="space-y-3 pt-2">
+          <div class="flex justify-between text-xs font-mono font-bold text-slate-400 px-1">
+            <span>0</span>
+            <span>25</span>
+            <span>50</span>
+            <span>75</span>
+            <span>100</span>
+          </div>
+
+          <div class="relative h-10 flex items-center">
+            <!-- Background Zone Track -->
+            <div id="rollZoneTrack" class="w-full h-4 rounded-full overflow-hidden flex border border-slate-700/80 shadow-inner">
+              <div id="rollZoneLeft" class="h-full bg-emerald-500 transition-all duration-150" style="width: 50%;"></div>
+              <div id="rollZoneRight" class="h-full bg-rose-500 transition-all duration-150" style="width: 50%;"></div>
+            </div>
+
+            <!-- Result Pin Marker (Hidden until first roll) -->
+            <div id="rollResultMarker" class="hidden absolute -top-6 -translate-x-1/2 z-30 transition-all duration-300 ease-out pointer-events-none">
+              <div id="rollMarkerBadge" class="px-2 py-0.5 rounded-md bg-white text-obsidian-950 font-mono font-extrabold text-[11px] shadow-lg border border-slate-300">
+                50
+              </div>
+              <div class="w-0.5 h-3 bg-white mx-auto"></div>
+            </div>
+
+            <!-- Interactive Slider Input -->
+            <input id="rollTargetSlider" type="range" min="5" max="95" value="50" oninput="updateRollCalculations()" class="platinum-slider absolute inset-0 w-full" />
+          </div>
+
+          <!-- Roll Under / Roll Over Switch + Target Info -->
+          <div class="grid grid-cols-3 gap-2.5 pt-2">
+            <div class="p-3 rounded-2xl bg-obsidian-950 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400 mb-0.5">Multiplier</div>
+              <div id="rollMultiplierDisplay" class="font-mono font-extrabold text-base sm:text-lg text-amber-400">1.96x</div>
+            </div>
+
+            <button id="rollDirectionBtn" onclick="toggleRollDirection()" class="p-3 rounded-2xl bg-obsidian-800 hover:bg-obsidian-700 border border-amber-500/40 text-center transition active:scale-95 flex flex-col items-center justify-center">
+              <div id="rollDirectionLabel" class="text-[11px] text-amber-300 font-bold uppercase">Roll Under ▾</div>
+              <div id="rollTargetValueDisplay" class="font-mono font-extrabold text-base sm:text-lg text-white">50</div>
+            </button>
+
+            <div class="p-3 rounded-2xl bg-obsidian-950 border border-slate-800 text-center">
+              <div class="text-[11px] text-slate-400 mb-0.5">Peluang Menang</div>
+              <div id="rollWinChanceDisplay" class="font-mono font-extrabold text-base sm:text-lg text-emerald-400">50%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Roll Control Panel (Right 5 cols) -->
+      <div class="lg:col-span-5 glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+          <h2 class="font-bold text-base sm:text-lg text-white">Panel Taruhan Roll</h2>
+          <span class="text-xs px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-300 font-semibold">Instan Payout</span>
+        </div>
+
+        <!-- Bet Amount Input -->
+        <div class="space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-400 font-medium">Nominal Taruhan (Rp)</span>
+            <span class="text-slate-400">Min: <span class="text-slate-200 font-mono">Rp 5.000</span></span>
+          </div>
+          <div class="relative">
+            <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono font-bold text-amber-400 text-sm">Rp</span>
+            <input id="rollBetInput" type="number" min="5000" step="5000" value="10000" oninput="updateRollCalculations()" class="w-full h-12 pl-10 pr-4 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-amber-400 font-mono font-bold text-white text-base outline-none transition" />
+          </div>
+
+          <!-- Quick Bet Chips -->
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 pt-1">
+            <button onclick="setRollBet(10000)" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-xs font-mono font-bold text-slate-200 transition active:scale-95">10K</button>
+            <button onclick="setRollBet(25000)" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-xs font-mono font-bold text-slate-200 transition active:scale-95">25K</button>
+            <button onclick="setRollBet(50000)" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-xs font-mono font-bold text-slate-200 transition active:scale-95">50K</button>
+            <button onclick="setRollBet(100000)" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-slate-700 text-xs font-mono font-bold text-slate-200 transition active:scale-95">100K</button>
+            <button onclick="adjustRollBet(0.5)" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-amber-500/30 text-xs font-mono font-bold text-amber-300 transition active:scale-95">1/2</button>
+            <button onclick="setRollBetMax()" class="h-9 rounded-lg bg-obsidian-800 hover:bg-obsidian-700 border border-amber-500/30 text-xs font-mono font-bold text-amber-300 transition active:scale-95">MAX</button>
+          </div>
+        </div>
+
+        <!-- Estimated Win Box -->
+        <div class="p-3.5 rounded-2xl bg-obsidian-950 border border-amber-500/25 flex items-center justify-between">
+          <div>
+            <div class="text-xs text-slate-400">Estimasi Kemenangan</div>
+            <div class="text-[11px] text-slate-500">Profit bersih: <span id="rollNetProfitDisplay" class="text-emerald-400 font-mono font-semibold">+Rp 9.600</span></div>
+          </div>
+          <div id="rollEstWinDisplay" class="font-mono font-extrabold text-lg sm:text-xl text-amber-400">
+            Rp 19.600
+          </div>
+        </div>
+
+        <!-- Main Roll CTA -->
+        <button id="rollActionBtn" onclick="triggerRoll()" class="w-full py-3.5 rounded-2xl bg-gold-gradient text-obsidian-950 font-extrabold text-sm sm:text-base uppercase tracking-wider shadow-lg shadow-amber-500/30 transition transform active:scale-[0.98] glow-pulse">
+          ROLL ANGKA SEKARANG
+        </button>
+      </div>
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- RECENT TRANSACTIONS & GAME LOGS (INLINE PREVIEW)          -->
+    <!-- ========================================================= -->
+    <section class="glass-card rounded-3xl p-4 sm:p-6 space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h3 class="font-bold text-base sm:text-lg text-white">Aktivitas & Transaksi Terkini</h3>
+          <p class="text-xs text-slate-400">Catatan otomatis Deposit, Withdraw, Lucky Spin & Platinum Roll</p>
+        </div>
+        <div class="flex items-center gap-1.5 overflow-x-auto">
+          <button onclick="setHistoryFilter('ALL')" data-filter="ALL" class="history-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-obsidian-950">Semua</button>
+          <button onclick="setHistoryFilter('CASHIER')" data-filter="CASHIER" class="history-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-800 text-slate-300 hover:text-white">Kasir</button>
+          <button onclick="setHistoryFilter('GAME')" data-filter="GAME" class="history-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-800 text-slate-300 hover:text-white">Permainan</button>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[540px]">
+          <thead>
+            <tr class="border-b border-slate-800 text-[11px] uppercase tracking-wider text-slate-400">
+              <th class="py-2.5 px-3">Waktu</th>
+              <th class="py-2.5 px-3">Aktivitas / Metode</th>
+              <th class="py-2.5 px-3">Detail</th>
+              <th class="py-2.5 px-3 text-right">Nominal</th>
+              <th class="py-2.5 px-3 text-right">Status</th>
+            </tr>
+          </thead>
+          <tbody id="inlineHistoryBody" class="divide-y divide-slate-800/60 text-xs sm:text-sm">
+            <!-- Populated by JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- CASHIER MODAL (DEPOSIT, WITHDRAW, RIWAYAT)                -->
+  <!-- ========================================================= -->
+  <div id="cashierModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-4 bg-black/80 backdrop-blur-md">
+    <div class="glass-card-gold w-full max-w-xl rounded-3xl overflow-hidden flex flex-col max-h-[90vh] shadow-2xl">
+      
+      <!-- Modal Header -->
+      <div class="px-5 py-4 bg-obsidian-950/90 border-b border-amber-500/25 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          <h2 class="font-display font-bold text-base sm:text-lg text-gold-gradient tracking-wide">KASIR WAK69 PLATINUM</h2>
+        </div>
+        <button onclick="closeCashierModal()" class="w-9 h-9 rounded-xl bg-obsidian-800 hover:bg-rose-500/20 text-slate-300 hover:text-rose-400 flex items-center justify-center transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Modal Navigation Tabs -->
+      <div class="grid grid-cols-3 p-2 bg-obsidian-900 border-b border-slate-800 gap-1.5">
+        <button id="modalTabDeposit" onclick="switchCashierTab('deposit')" class="h-10 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-gold-gradient text-obsidian-950 transition">
+          Deposit
+        </button>
+        <button id="modalTabWithdraw" onclick="switchCashierTab('withdraw')" class="h-10 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-obsidian-800 text-slate-300 hover:text-white transition">
+          Withdraw
+        </button>
+        <button id="modalTabHistory" onclick="switchCashierTab('history')" class="h-10 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-obsidian-800 text-slate-300 hover:text-white transition">
+          Riwayat
+        </button>
+      </div>
+
+      <!-- Modal Body (Scrollable) -->
+      <div class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1">
+        
+        <!-- TAB 1: DEPOSIT -->
+        <div id="cashierDepositPane" class="space-y-4">
+          <!-- Method Selector -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-400">1. Pilih Metode Pembayaran</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="selectDepositMethod('QRIS')" id="depMethodQRIS" class="dep-method-btn p-2.5 rounded-xl border border-amber-400 bg-amber-500/15 text-amber-300 font-bold text-xs flex flex-col items-center gap-1 transition">
+                <span>⚡ QRIS Instan</span>
+                <span class="text-[10px] text-emerald-400 font-normal">Otomatis 1 Detik</span>
+              </button>
+              <button onclick="selectDepositMethod('EWALLET')" id="depMethodEWALLET" class="dep-method-btn p-2.5 rounded-xl border border-slate-700 bg-obsidian-950 text-slate-300 font-bold text-xs flex flex-col items-center gap-1 transition">
+                <span>📱 E-Wallet</span>
+                <span class="text-[10px] text-slate-400 font-normal">DANA / GoPay / OVO</span>
+              </button>
+              <button onclick="selectDepositMethod('BANK')" id="depMethodBANK" class="dep-method-btn p-2.5 rounded-xl border border-slate-700 bg-obsidian-950 text-slate-300 font-bold text-xs flex flex-col items-center gap-1 transition">
+                <span>🏦 Transfer Bank</span>
+                <span class="text-[10px] text-slate-400 font-normal">BCA / BRI / Mandiri</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Payment Target Box -->
+          <div id="depositTargetDetails" class="p-4 rounded-2xl bg-obsidian-950 border border-slate-800 space-y-3">
+            <!-- QRIS View -->
+            <div id="qrisDetailBox" class="flex flex-col sm:flex-row items-center gap-4">
+              <div class="bg-white p-2.5 rounded-2xl flex-shrink-0 shadow-md">
+                <!-- Crisp Custom SVG QR Code -->
+                <svg class="w-28 h-28 text-obsidian-950" viewBox="0 0 100 100" fill="currentColor">
+                  <rect x="5" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                  <rect x="12" y="12" width="11" height="11"/>
+                  <rect x="70" y="5" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                  <rect x="77" y="12" width="11" height="11"/>
+                  <rect x="5" y="70" width="25" height="25" fill="none" stroke="currentColor" stroke-width="5"/>
+                  <rect x="12" y="77" width="11" height="11"/>
+                  <rect x="38" y="8" width="6" height="6"/><rect x="50" y="8" width="12" height="6"/>
+                  <rect x="38" y="20" width="12" height="6"/><rect x="56" y="20" width="6" height="6"/>
+                  <rect x="8" y="38" width="6" height="12"/><rect x="20" y="44" width="12" height="6"/>
+                  <rect x="38" y="38" width="24" height="24" rx="4" fill="#d97706"/>
+                  <text x="50" y="53" font-size="8" font-weight="bold" text-anchor="middle" fill="#fff">W69</text>
+                  <rect x="68" y="38" width="12" height="6"/><rect x="86" y="38" width="6" height="14"/>
+                  <rect x="38" y="68" width="6" height="12"/><rect x="50" y="74" width="14" height="6"/>
+                  <rect x="70" y="70" width="10" height="10"/><rect x="84" y="82" width="11" height="11"/>
+                  <rect x="44" y="86" width="18" height="6"/>
+                </svg>
+              </div>
+              <div class="text-center sm:text-left space-y-1.5 flex-1">
+                <div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[11px] font-bold">
+                  QRIS NATIONAL • WAK69 PLATINUM
+                </div>
+                <div class="text-xs text-slate-300">Scan menggunakan DANA, GoPay, OVO, ShopeePay, atau Mobile Banking.</div>
+                <div class="flex items-center justify-center sm:justify-start gap-3 text-[11px] font-mono text-slate-400 pt-1">
+                  <span>Ref: <strong id="qrisRefCode" class="text-amber-300">W69-884920</strong></span>
+                  <span>Exp: <strong id="qrisTimer" class="text-rose-400">14:59</strong></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- E-Wallet / Bank Account View -->
+            <div id="accountDetailBox" class="hidden space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-xs text-slate-400">Pilih Provider Tujuan:</span>
+                <select id="providerSelect" onchange="updateProviderInfo()" class="bg-obsidian-800 border border-slate-700 rounded-lg px-2.5 py-1 text-xs font-bold text-amber-300 outline-none">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <div class="p-3 rounded-xl bg-obsidian-900 border border-slate-700/80 flex items-center justify-between gap-2">
+                <div>
+                  <div id="providerAccountName" class="text-[11px] text-slate-400">PT WAK69 PLATINUM GROUP</div>
+                  <div id="providerAccountNumber" class="font-mono font-extrabold text-base text-white tracking-wider">0812-8899-6969</div>
+                </div>
+                <button onclick="copyAccountNumber()" class="px-3 py-2 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 text-xs font-bold transition active:scale-95">
+                  Salin Nomor
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preset Nominal Buttons -->
+          <div class="space-y-2">
+            <label class="text-xs font-bold uppercase tracking-wider text-slate-400">2. Pilih atau Ketik Nominal Deposit</label>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setDepositAmount(25000)" class="h-10 rounded-xl bg-obsidian-950 hover:bg-amber-500/15 border border-slate-700 hover:border-amber-400/50 font-mono font-bold text-xs text-slate-200 transition">Rp 25.000</button>
+              <button onclick="setDepositAmount(50000)" class="h-10 rounded-xl bg-obsidian-950 hover:bg-amber-500/15 border border-slate-700 hover:border-amber-400/50 font-mono font-bold text-xs text-slate-200 transition">Rp 50.000</button>
+              <button onclick="setDepositAmount(100000)" class="h-10 rounded-xl bg-obsidian-950 hover:bg-amber-500/15 border border-slate-700 hover:border-amber-400/50 font-mono font-bold text-xs text-slate-200 transition">Rp 100.000</button>
+              <button onclick="setDepositAmount(250000)" class="h-10 rounded-xl bg-obsidian-950 hover:bg-amber-500/15 border border-slate-700 hover:border-amber-400/50 font-mono font-bold text-xs text-slate-200 transition">Rp 250.000</button>
+              <button onclick="setDepositAmount(500000)" class="h-10 rounded-xl bg-obsidian-950 hover:bg-amber-500/15 border border-slate-700 hover:border-amber-400/50 font-mono font-bold text-xs text-slate-200 transition">Rp 500.000</button>
+              <button onclick="setDepositAmount(1000000)" class="h-10 rounded-xl bg-obsidian-950 hover:bg-amber-500/15 border border-slate-700 hover:border-amber-400/50 font-mono font-bold text-xs text-amber-300 transition">Rp 1.000.000</button>
+            </div>
+            <div class="relative pt-1">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono font-bold text-amber-400 text-sm pt-1">Rp</span>
+              <input id="depositAmountInput" type="number" min="10000" step="5000" value="100000" class="w-full h-12 pl-10 pr-4 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-amber-400 font-mono font-extrabold text-white text-base outline-none" />
+            </div>
+          </div>
+
+          <!-- Daily 10% Bonus Checkbox -->
+          <label class="flex items-center justify-between p-3 rounded-xl bg-amber-500/10 border border-amber-400/30 cursor-pointer">
+            <div class="flex items-center gap-2.5">
+              <input id="depositBonusCheck" type="checkbox" checked class="w-4 h-4 accent-amber-400 rounded cursor-pointer" />
+              <div>
+                <div class="text-xs font-bold text-amber-300">Klaim Ekstra Bonus Deposit Harian +10%</div>
+                <div class="text-[11px] text-slate-400">Langsung ditambahkan ke saldo utama Anda</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded bg-amber-400 text-obsidian-950 font-extrabold text-[10px]">PROMO</span>
+          </label>
+
+          <button onclick="submitDeposit()" class="w-full py-3.5 rounded-2xl bg-gold-gradient text-obsidian-950 font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-amber-500/25 transition active:scale-[0.98]">
+            Konfirmasi Deposit Sekarang
+          </button>
+        </div>
+
+        <!-- TAB 2: WITHDRAW -->
+        <div id="cashierWithdrawPane" class="hidden space-y-3.5">
+          <div class="p-3 rounded-xl bg-obsidian-950 border border-slate-800 flex items-center justify-between">
+            <span class="text-xs text-slate-400">Saldo Tersedia untuk Penarikan:</span>
+            <span id="modalWithdrawBalance" class="font-mono font-extrabold text-sm text-emerald-400">Rp 250.000</span>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-300">Tujuan Bank / E-Wallet</label>
+              <select id="wdMethodSelect" class="w-full h-11 px-3 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-amber-400 text-xs sm:text-sm font-semibold text-white outline-none">
+                <option value="DANA">DANA (E-Wallet)</option>
+                <option value="GoPay">GoPay (E-Wallet)</option>
+                <option value="OVO">OVO (E-Wallet)</option>
+                <option value="ShopeePay">ShopeePay (E-Wallet)</option>
+                <option value="BCA">Bank BCA</option>
+                <option value="BRI">Bank BRI</option>
+                <option value="Mandiri">Bank Mandiri</option>
+              </select>
+            </div>
+
+            <div class="space-y-1">
+              <label class="text-xs font-semibold text-slate-300">Nomor Rekening / HP</label>
+              <input id="wdAccountNumInput" type="text" placeholder="Contoh: 081234567890" value="081299887766" class="w-full h-11 px-3.5 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-amber-400 font-mono text-sm text-white outline-none" />
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <label class="text-xs font-semibold text-slate-300">Nama Pemilik Rekening</label>
+            <input id="wdAccountNameInput" type="text" placeholder="Nama lengkap sesuai rekening" value="MEMBER PLATINUM VIP" class="w-full h-11 px-3.5 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-amber-400 text-sm text-white uppercase outline-none" />
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between items-center">
+              <label class="text-xs font-semibold text-slate-300">Nominal Withdraw (Min Rp 25.000)</label>
+              <button onclick="setMaxWithdraw()" class="text-[11px] font-bold text-amber-400 hover:underline">Tarik Maksimal</button>
+            </div>
+            <div class="relative">
+              <span class="absolute left-3.5 top-1/2 -translate-y-1/2 font-mono font-bold text-amber-400 text-sm">Rp</span>
+              <input id="wdAmountInput" type="number" min="25000" step="5000" placeholder="50000" class="w-full h-11 pl-10 pr-4 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-amber-400 font-mono font-bold text-white text-sm outline-none" />
+            </div>
+          </div>
+
+          <div class="space-y-1">
+            <div class="flex justify-between items-center">
+              <label class="text-xs font-semibold text-slate-300">PIN Keamanan 6-Digit</label>
+              <span class="text-[11px] font-mono text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/30">PIN Demo: 123456</span>
+            </div>
+            <input id="wdPinInput" type="password" maxlength="6" placeholder="••••••" value="123456" class="w-full h-11 px-3.5 rounded-xl bg-obsidian-950 border border-slate-700 focus:border-amber-400 font-mono tracking-[0.4em] text-center font-bold text-white text-base outline-none" />
+          </div>
+
+          <button onclick="submitWithdraw()" class="w-full py-3.5 rounded-2xl bg-gold-gradient text-obsidian-950 font-extrabold text-sm uppercase tracking-wider shadow-lg shadow-amber-500/25 transition active:scale-[0.98]">
+            Proses Withdraw Sekarang
+          </button>
+        </div>
+
+        <!-- TAB 3: MODAL HISTORY -->
+        <div id="cashierHistoryPane" class="hidden space-y-3">
+          <div class="flex items-center justify-between">
+            <span class="text-xs text-slate-400">Menampilkan 30 transaksi terakhir</span>
+            <button onclick="clearAllHistory()" class="text-xs text-rose-400 hover:underline">Hapus Log</button>
+          </div>
+          <div id="modalHistoryList" class="space-y-2 max-h-[340px] overflow-y-auto pr-1">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- DIGITAL RECEIPT / TOAST NOTIFICATION OVERLAY -->
+  <div id="toastContainer" class="fixed top-20 right-3 sm:right-6 z-50 flex flex-col gap-2 max-w-sm w-[calc(100%-24px)] pointer-events-none"></div>
+
+  <!-- DIGITAL RECEIPT MODAL (FOR DEPOSIT & WITHDRAW) -->
+  <div id="receiptModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="glass-card-gold w-full max-w-sm rounded-3xl p-5 text-center space-y-4">
+      <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-400/50 text-emerald-400 flex items-center justify-center mx-auto">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <div id="receiptTitle" class="font-display font-bold text-lg text-gold-gradient">DEPOSIT BERHASIL</div>
+        <div id="receiptSubtitle" class="text-xs text-slate-400 mt-0.5">Dana telah diproses secara instan</div>
+      </div>
+      <div class="bg-obsidian-950 rounded-2xl p-3.5 border border-slate-800 text-left space-y-2 text-xs">
+        <div class="flex justify-between"><span class="text-slate-400">No. Referensi</span><span id="recRef" class="font-mono font-bold text-slate-200">-</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Metode</span><span id="recMethod" class="font-semibold text-amber-300">-</span></div>
+        <div class="flex justify-between"><span class="text-slate-400">Nominal Utama</span><span id="recBase" class="font-mono text-slate-200">-</span></div>
+        <div id="recBonusRow" class="flex justify-between"><span class="text-slate-400">Bonus Harian (10%)</span><span id="recBonus" class="font-mono text-emerald-400">-</span></div>
+        <div class="border-t border-slate-800 pt-2 flex justify-between text-sm font-bold">
+          <span class="text-slate-200">Total Diterima</span>
+          <span id="recTotal" class="font-mono text-amber-400">-</span>
+        </div>
+      </div>
+      <button onclick="closeReceiptModal()" class="w-full h-11 rounded-xl bg-gold-gradient text-obsidian-950 font-extrabold text-xs uppercase tracking-wider">
+        Tutup Struk Digital
+      </button>
+    </div>
+  </div>
+
+  <!-- STICKY MOBILE BOTTOM NAVIGATION BAR (44px+ Touch Targets) -->
+  <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-obsidian-950/95 backdrop-blur-xl border-t border-amber-500/25 px-2 py-1.5">
+    <div class="grid grid-cols-5 gap-1">
+      <button onclick="scrollToTopArena()" class="min-h-[46px] rounded-xl flex flex-col items-center justify-center text-slate-300 hover:text-amber-400 active:bg-obsidian-800 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <span class="text-[10px] font-bold">Arena</span>
+      </button>
+      <button onclick="switchGameTab('spin'); scrollToTopArena();" class="min-h-[46px] rounded-xl flex flex-col items-center justify-center text-slate-300 hover:text-amber-400 active:bg-obsidian-800 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <span class="text-[10px] font-bold">Spin</span>
+      </button>
+      <button onclick="switchGameTab('roll'); scrollToTopArena();" class="min-h-[46px] rounded-xl flex flex-col items-center justify-center text-slate-300 hover:text-amber-400 active:bg-obsidian-800 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+        <span class="text-[10px] font-bold">Roll</span>
+      </button>
+      <button onclick="openCashierModal('deposit')" class="min-h-[46px] rounded-xl bg-gold-gradient text-obsidian-950 flex flex-col items-center justify-center shadow-md active:scale-95 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+        <span class="text-[10px] font-extrabold">Deposit</span>
+      </button>
+      <button onclick="openCashierModal('withdraw')" class="min-h-[46px] rounded-xl flex flex-col items-center justify-center text-amber-300 hover:bg-obsidian-800 active:scale-95 transition">
+        <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 10l7-7m0 0l7 7m-7-7v18"/></svg>
+        <span class="text-[10px] font-bold">Withdraw</span>
+      </button>
+    </div>
+  </nav>
+
+  <script>
+    // =========================================================================
+    // STATE MANAGEMENT & LOCALSTORAGE PERSISTENCE
+    // =========================================================================
+    const STORAGE_KEY_BALANCE = 'wak69_platinum_balance_v1';
+    const STORAGE_KEY_HISTORY = 'wak69_platinum_history_v1';
+    const DEFAULT_BALANCE = 250000;
+
+    let state = {
+      balance: DEFAULT_BALANCE,
+      soundEnabled: true,
+      activeGame: 'spin',
+      isSpinning: false,
+      autoSpin: false,
+      wheelRotation: 0,
+      rollDirection: 'under', // 'under' | 'over'
+      isRolling: false,
+      recentRolls: [],
+      historyFilter: 'ALL',
+      depositMethod: 'QRIS',
+      qrisSecondsLeft: 899,
+      history: []
+    };
+
+    function loadPersistedState() {
+      try {
+        const savedBal = localStorage.getItem(STORAGE_KEY_BALANCE);
+        if (savedBal !== null && !isNaN(Number(savedBal))) {
+          state.balance = Number(savedBal);
+        }
+        const savedHist = localStorage.getItem(STORAGE_KEY_HISTORY);
+        if (savedHist) {
+          state.history = JSON.parse(savedHist);
+        } else {
+          // Seed initial welcome transaction
+          state.history = [
+            {
+              id: 'W69-INIT',
+              time: formatTimeNow(),
+              category: 'CASHIER',
+              type: 'DEPOSIT',
+              title: 'Bonus Selamat Datang VIP',
+              detail: 'Saldo Awal Akun Platinum',
+              amount: DEFAULT_BALANCE,
+              status: 'Berhasil'
+            }
+          ];
+          savePersistedState();
+        }
+      } catch (e) {
+        console.warn('Storage fallback active', e);
+      }
+    }
+
+    function savePersistedState() {
+      try {
+        localStorage.setItem(STORAGE_KEY_BALANCE, String(state.balance));
+        localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(state.history.slice(0, 50)));
+      } catch (e) {
+        console.warn('Failed saving state', e);
+      }
+    }
+
+    function formatRupiah(num) {
+      return 'Rp ' + Math.round(num).toLocaleString('id-ID');
+    }
+
+    function formatTimeNow() {
+      const now = new Date();
+      return now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    }
+
+    function updateBalanceUI() {
+      const formatted = formatRupiah(state.balance);
+      document.getElementById('headerBalance').textContent = formatted;
+      const modalWdBal = document.getElementById('modalWithdrawBalance');
+      if (modalWdBal) modalWdBal.textContent = formatted;
+    }
+
+    function resetDemoBalance() {
+      state.balance = DEFAULT_BALANCE;
+      addHistoryRecord({
+        category: 'CASHIER',
+        type: 'DEPOSIT',
+        title: 'Reset Saldo Demo',
+        detail: 'Pemulihan Saldo Awal',
+        amount: DEFAULT_BALANCE,
+        status: 'Berhasil'
+      });
+      savePersistedState();
+      updateBalanceUI();
+      playWinChime();
+      showToast('Saldo Platinum berhasil di-reset ke Rp 250.000!', 'success');
+    }
+
+    // =========================================================================
+    // WEB AUDIO API SYNTHESIZER (NO EXTERNAL AUDIO URLS)
+    // =========================================================================
+    let audioCtx = null;
+
+    function getAudioContext() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      document.getElementById('soundOnIcon').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('soundOffIcon').classList.toggle('hidden', state.soundEnabled);
+      if (state.soundEnabled) playTickSound(600);
+    }
+
+    function playTickSound(freq = 520) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(freq, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.14, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.05);
+      } catch (e) {}
+    }
+
+    function playWinChime(isJackpot = false) {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        const notes = isJackpot ? [523.25, 659.25, 783.99, 1046.5, 1318.5] : [523.25, 659.25, 783.99];
+        notes.forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          const startTime = ctx.currentTime + idx * 0.08;
+          osc.frequency.setValueAtTime(freq, startTime);
+          gain.gain.setValueAtTime(0.16, startTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, startTime + 0.35);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(startTime);
+          osc.stop(startTime + 0.36);
+        });
+      } catch (e) {}
+    }
+
+    function playLoseTone() {
+      if (!state.soundEnabled) return;
+      try {
+        const ctx = getAudioContext();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(220, ctx.currentTime);
+        osc.frequency.linearRampToValueAtTime(130, ctx.currentTime + 0.25);
+        gain.gain.setValueAtTime(0.09, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.26);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.27);
+      } catch (e) {}
+    }
+
+    // =========================================================================
+    // TAB NAVIGATION & UI HELPERS
+    // =========================================================================
+    function switchGameTab(tab) {
+      state.activeGame = tab;
+      const spinSec = document.getElementById('gameSpinSection');
+      const rollSec = document.getElementById('gameRollSection');
+      const spinBtn = document.getElementById('tabSpinBtn');
+      const rollBtn = document.getElementById('tabRollBtn');
+
+      if (tab === 'spin') {
+        spinSec.classList.remove('hidden');
+        rollSec.classList.add('hidden');
+        spinBtn.className = 'h-11 px-5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition bg-gold-gradient text-obsidian-950 shadow-md';
+        rollBtn.className = 'h-11 px-5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition text-slate-300 hover:text-white hover:bg-obsidian-800';
+        resizeWheelCanvas();
+      } else {
+        spinSec.classList.add('hidden');
+        rollSec.classList.remove('hidden');
+        rollBtn.className = 'h-11 px-5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition bg-gold-gradient text-obsidian-950 shadow-md';
+        spinBtn.className = 'h-11 px-5 rounded-xl font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition text-slate-300 hover:text-white hover:bg-obsidian-800';
+        updateRollCalculations();
+      }
+    }
+
+    function scrollToTopArena() {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const colors = {
+        success: 'bg-obsidian-900 border-emerald-400/60 text-emerald-300',
+        error: 'bg-obsidian-900 border-rose-500/60 text-rose-300',
+        info: 'bg-obsidian-900 border-amber-400/60 text-amber-300'
+      };
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-2xl backdrop-blur-xl text-xs sm:text-sm font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `<span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(-8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    // =========================================================================
+    // GAME 1: LUCKY SPIN PLATINUM (CANVAS WHEEL + PHYSICS)
+    // =========================================================================
+    const WHEEL_SEGMENTS = [
+      { label: 'JACKPOT 25x', short: '25x', mult: 25, bg: '#f59e0b', text: '#07080c' },
+      { label: 'ZONK 0x',     short: '0x',  mult: 0,  bg: '#141824', text: '#f43f5e' },
+      { label: '1.5x',        short: '1.5x',mult: 1.5,bg: '#1e293b', text: '#f8fafc' },
+      { label: '3x',          short: '3x',  mult: 3,  bg: '#065f46', text: '#6ee7b7' },
+      { label: '1.2x',        short: '1.2x',mult: 1.2,bg: '#141824', text: '#fde68a' },
+      { label: '10x',         short: '10x', mult: 10, bg: '#b45309', text: '#fef08a' },
+      { label: 'ZONK 0x',     short: '0x',  mult: 0,  bg: '#1e293b', text: '#f43f5e' },
+      { label: '2x',          short: '2x',  mult: 2,  bg: '#0f172a', text: '#38bdf8' },
+      { label: '5x',          short: '5x',  mult: 5,  bg: '#047857', text: '#ecfdf5' },
+      { label: '1.5x',        short: '1.5x',mult: 1.5,bg: '#1e293b', text: '#fde68a' }
+    ];
+
+    const wheelCanvas = document.getElementById('spinWheelCanvas');
+    const wheelCtx = wheelCanvas.getContext('2d');
+
+    function resizeWheelCanvas() {
+      const parent = wheelCanvas.parentElement;
+      if (!parent) return;
+      const size = parent.clientWidth || 340;
+      const dpr = window.devicePixelRatio || 1;
+      wheelCanvas.width = size * dpr;
+      wheelCanvas.height = size * dpr;
+      wheelCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      drawWheel(state.wheelRotation);
+    }
+
+    function drawWheel(rotationRad) {
+      const dpr = window.devicePixelRatio || 1;
+      const size = wheelCanvas.width / dpr;
+      const center = size / 2;
+      const radius = center - 8;
+      const numSeg = WHEEL_SEGMENTS.length;
+      const arc = (Math.PI * 2) / numSeg;
+
+      wheelCtx.clearRect(0, 0, size, size);
+
+      // Draw each segment
+      for (let i = 0; i < numSeg; i++) {
+        const angle = rotationRad + i * arc;
+        const seg = WHEEL_SEGMENTS[i];
+
+        wheelCtx.beginPath();
+        wheelCtx.moveTo(center, center);
+        wheelCtx.arc(center, center, radius, angle, angle + arc);
+        wheelCtx.closePath();
+        wheelCtx.fillStyle = seg.bg;
+        wheelCtx.fill();
+
+        wheelCtx.lineWidth = 2;
+        wheelCtx.strokeStyle = 'rgba(251, 191, 36, 0.35)';
+        wheelCtx.stroke();
+
+        // Draw Segment Label
+        wheelCtx.save();
+        wheelCtx.translate(center, center);
+        wheelCtx.rotate(angle + arc / 2);
+        wheelCtx.textAlign = 'right';
+        wheelCtx.fillStyle = seg.text;
+        wheelCtx.font = seg.mult >= 10 ? '800 15px "JetBrains Mono", monospace' : '700 14px "JetBrains Mono", monospace';
+        wheelCtx.fillText(seg.short, radius - 22, 5);
+        wheelCtx.restore();
+
+        // Outer Rim Pegs
+        const pegX = center + Math.cos(angle) * (radius - 4);
+        const pegY = center + Math.sin(angle) * (radius - 4);
+        wheelCtx.beginPath();
+        wheelCtx.arc(pegX, pegY, 3.5, 0, Math.PI * 2);
+        wheelCtx.fillStyle = '#fef08a';
+        wheelCtx.fill();
+      }
+    }
+
+    function setSpinBet(val) {
+      document.getElementById('spinBetInput').value = val;
+    }
+
+    function adjustSpinBet(factor) {
+      const input = document.getElementById('spinBetInput');
+      const current = Number(input.value) || 10000;
+      input.value = Math.max(5000, Math.floor(current * factor));
+    }
+
+    function setSpinBetMax() {
+      document.getElementById('spinBetInput').value = Math.max(5000, state.balance);
+    }
+
+    function handleAutoSpinToggle() {
+      state.autoSpin = document.getElementById('autoSpinToggle').checked;
+      if (state.autoSpin && !state.isSpinning) {
+        triggerSpin();
+      }
+    }
+
+    function triggerSpin() {
+      if (state.isSpinning) return;
+
+      const betInput = document.getElementById('spinBetInput');
+      const bet = Math.floor(Number(betInput.value));
+
+      if (isNaN(bet) || bet < 5000) {
+        showToast('Minimal taruhan Spin adalah Rp 5.000', 'error');
+        state.autoSpin = false;
+        document.getElementById('autoSpinToggle').checked = false;
+        return;
+      }
+
+      if (bet > state.balance) {
+        showToast('Saldo tidak mencukupi! Silakan Deposit terlebih dahulu.', 'error');
+        state.autoSpin = false;
+        document.getElementById('autoSpinToggle').checked = false;
+        openCashierModal('deposit');
+        return;
+      }
+
+      // Deduct bet
+      state.balance -= bet;
+      savePersistedState();
+      updateBalanceUI();
+
+      state.isSpinning = true;
+      const actionBtn = document.getElementById('spinActionBtn');
+      actionBtn.disabled = true;
+      actionBtn.textContent = 'RODA BERPUTAR...';
+      actionBtn.classList.add('opacity-70');
+
+      const banner = document.getElementById('spinResultBanner');
+      banner.className = 'w-full mt-3 py-2.5 px-4 rounded-xl bg-obsidian-950/90 border border-amber-500/40 text-center text-xs sm:text-sm font-semibold text-amber-300';
+      banner.textContent = 'Semoga beruntung! Menunggu roda berhenti...';
+
+      // Weighted realistic outcome selection
+      const weights = [2, 22, 18, 10, 18, 4, 14, 6, 4, 2]; // Sum = 100
+      const rand = Math.random() * 100;
+      let cumulative = 0;
+      let targetIdx = 0;
+      for (let i = 0; i < weights.length; i++) {
+        cumulative += weights[i];
+        if (rand <= cumulative) {
+          targetIdx = i;
+          break;
+        }
+      }
+
+      const numSeg = WHEEL_SEGMENTS.length;
+      const arc = (Math.PI * 2) / numSeg;
+      // Top pointer is at -Math.PI / 2 (270 deg)
+      const pointerAngle = -Math.PI / 2;
+      const randomOffsetWithinSeg = (Math.random() * 0.6 + 0.2) * arc;
+      const targetAngle = pointerAngle - (targetIdx * arc + randomOffsetWithinSeg);
+
+      const extraSpins = (6 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+      const startRotation = state.wheelRotation;
+      // Normalize delta so it always spins forward smoothly
+      let delta = (targetAngle - (startRotation % (Math.PI * 2)));
+      while (delta < 0) delta += Math.PI * 2;
+      const finalRotation = startRotation + extraSpins + delta;
+
+      const duration = 4200;
+      const startTime = performance.now();
+      let lastSegIndex = -1;
+
+      function animateWheel(now) {
+        const elapsed = now - startTime;
+        const t = Math.min(elapsed / duration, 1);
+        // Cubic ease-out deceleration
+        const easeOut = 1 - Math.pow(1 - t, 3.4);
+        const currentRot = startRotation + (finalRotation - startRotation) * easeOut;
+        state.wheelRotation = currentRot;
+        drawWheel(currentRot);
+
+        // Calculate current segment under top pointer for tick sound & flapper
+        const normalized = (((-Math.PI / 2 - currentRot) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+        const currentSeg = Math.floor(normalized / arc) % numSeg;
+        if (currentSeg !== lastSegIndex) {
+          lastSegIndex = currentSeg;
+          playTickSound(460 + (1 - t) * 240);
+          const ptr = document.getElementById('wheelPointer');
+          ptr.classList.remove('pointer-tick');
+          void ptr.offsetWidth;
+          ptr.classList.add('pointer-tick');
+        }
+
+        if (t < 1) {
+          requestAnimationFrame(animateWheel);
+        } else {
+          finishSpin(targetIdx, bet);
+        }
+      }
+
+      requestAnimationFrame(animateWheel);
+    }
+
+    function finishSpin(segIdx, bet) {
+      state.isSpinning = false;
+      const actionBtn = document.getElementById('spinActionBtn');
+      actionBtn.disabled = false;
+      actionBtn.textContent = 'PUTAR RODA SEKARANG';
+      actionBtn.classList.remove('opacity-70');
+
+      const wonSeg = WHEEL_SEGMENTS[segIdx];
+      const payout = Math.round(bet * wonSeg.mult);
+      const banner = document.getElementById('spinResultBanner');
+
+      if (payout > 0) {
+        state.balance += payout;
+        playWinChime(wonSeg.mult >= 10);
+        banner.className = 'w-full mt-3 py-2.5 px-4 rounded-xl bg-emerald-500/15 border border-emerald-400/50 text-center text-xs sm:text-sm font-bold text-emerald-300';
+        banner.innerHTML = `🎉 SELAMAT! Roda berhenti di <span class="text-amber-300">${wonSeg.label}</span> — Anda menang <span class="font-mono text-white">${formatRupiah(payout)}</span>!`;
+        addHistoryRecord({
+          category: 'GAME',
+          type: 'SPIN',
+          title: `Lucky Spin (${wonSeg.short})`,
+          detail: `Taruhan ${formatRupiah(bet)}`,
+          amount: payout,
+          status: 'Menang'
+        });
+      } else {
+        playLoseTone();
+        banner.className = 'w-full mt-3 py-2.5 px-4 rounded-xl bg-rose-500/15 border border-rose-500/40 text-center text-xs sm:text-sm font-semibold text-rose-300';
+        banner.innerHTML = `Roda berhenti di <span class="font-bold">0x</span>. Coba putar lagi untuk Jackpot 25x!`;
+        addHistoryRecord({
+          category: 'GAME',
+          type: 'SPIN',
+          title: 'Lucky Spin (0x)',
+          detail: `Taruhan ${formatRupiah(bet)}`,
+          amount: -bet,
+          status: 'Kalah'
+        });
+      }
+
+      savePersistedState();
+      updateBalanceUI();
+
+      if (state.autoSpin && state.activeGame === 'spin') {
+        setTimeout(() => {
+          if (state.autoSpin && !state.isSpinning) triggerSpin();
+        }, 950);
+      }
+    }
+
+    // =========================================================================
+    // GAME 2: PLATINUM ROLL 1-100
+    // =========================================================================
+    function updateRollCalculations() {
+      const target = Number(document.getElementById('rollTargetSlider').value);
+      const bet = Math.max(0, Number(document.getElementById('rollBetInput').value) || 0);
+      const winChance = state.rollDirection === 'under' ? target : (100 - target);
+      const multiplier = Number((98 / winChance).toFixed(2));
+      const estWin = Math.round(bet * multiplier);
+      const netProfit = estWin - bet;
+
+      document.getElementById('rollTargetValueDisplay').textContent = target;
+      document.getElementById('rollWinChanceDisplay').textContent = winChance + '%';
+      document.getElementById('rollMultiplierDisplay').textContent = multiplier.toFixed(2) + 'x';
+      document.getElementById('rollEstWinDisplay').textContent = formatRupiah(estWin);
+      document.getElementById('rollNetProfitDisplay').textContent = '+' + formatRupiah(Math.max(0, netProfit));
+
+      const leftBar = document.getElementById('rollZoneLeft');
+      const rightBar = document.getElementById('rollZoneRight');
+      const dirLabel = document.getElementById('rollDirectionLabel');
+
+      leftBar.style.width = target + '%';
+      rightBar.style.width = (100 - target) + '%';
+
+      if (state.rollDirection === 'under') {
+        dirLabel.textContent = 'Roll Under ▾';
+        leftBar.className = 'h-full bg-emerald-500 transition-all duration-150';
+        rightBar.className = 'h-full bg-rose-500 transition-all duration-150';
+      } else {
+        dirLabel.textContent = 'Roll Over ▴';
+        leftBar.className = 'h-full bg-rose-500 transition-all duration-150';
+        rightBar.className = 'h-full bg-emerald-500 transition-all duration-150';
+      }
+    }
+
+    function toggleRollDirection() {
+      state.rollDirection = state.rollDirection === 'under' ? 'over' : 'under';
+      playTickSound(640);
+      updateRollCalculations();
+    }
+
+    function setRollBet(val) {
+      document.getElementById('rollBetInput').value = val;
+      updateRollCalculations();
+    }
+
+    function adjustRollBet(factor) {
+      const input = document.getElementById('rollBetInput');
+      const current = Number(input.value) || 10000;
+      input.value = Math.max(5000, Math.floor(current * factor));
+      updateRollCalculations();
+    }
+
+    function setRollBetMax() {
+      document.getElementById('rollBetInput').value = Math.max(5000, state.balance);
+      updateRollCalculations();
+    }
+
+    function triggerRoll() {
+      if (state.isRolling) return;
+
+      const bet = Math.floor(Number(document.getElementById('rollBetInput').value));
+      if (isNaN(bet) || bet < 5000) {
+        showToast('Minimal taruhan Roll adalah Rp 5.000', 'error');
+        return;
+      }
+      if (bet > state.balance) {
+        showToast('Saldo tidak mencukupi! Silakan Deposit terlebih dahulu.', 'error');
+        openCashierModal('deposit');
+        return;
+      }
+
+      state.balance -= bet;
+      savePersistedState();
+      updateBalanceUI();
+
+      state.isRolling = true;
+      const btn = document.getElementById('rollActionBtn');
+      btn.disabled = true;
+      btn.textContent = 'MENGOCOK ANGKA...';
+
+      const target = Number(document.getElementById('rollTargetSlider').value);
+      const winChance = state.rollDirection === 'under' ? target : (100 - target);
+      const multiplier = Number((98 / winChance).toFixed(2));
+      const finalRoll = Number((Math.random() * 100).toFixed(2));
+
+      const bigNumEl = document.getElementById('rollBigNumber');
+      bigNumEl.className = 'font-mono font-extrabold text-5xl sm:text-7xl tracking-tight text-amber-300';
+
+      let ticks = 0;
+      const maxTicks = 14;
+      const rollInterval = setInterval(() => {
+        ticks++;
+        const fakeNum = (Math.random() * 100).toFixed(2);
+        bigNumEl.textContent = fakeNum;
+        playTickSound(400 + ticks * 25);
+
+        if (ticks >= maxTicks) {
+          clearInterval(rollInterval);
+          finishRoll(finalRoll, target, multiplier, bet);
+        }
+      }, 45);
+    }
+
+    function finishRoll(resultNum, target, multiplier, bet) {
+      state.isRolling = false;
+      const btn = document.getElementById('rollActionBtn');
+      btn.disabled = false;
+      btn.textContent = 'ROLL ANGKA SEKARANG';
+
+      const isWin = state.rollDirection === 'under'
+        ? resultNum < target
+        : resultNum > target;
+
+      const bigNumEl = document.getElementById('rollBigNumber');
+      const statusBadge = document.getElementById('rollStatusBadge');
+      const marker = document.getElementById('rollResultMarker');
+      const markerBadge = document.getElementById('rollMarkerBadge');
+
+      bigNumEl.textContent = resultNum.toFixed(2);
+      marker.classList.remove('hidden');
+      marker.style.left = Math.min(98, Math.max(2, resultNum)) + '%';
+      markerBadge.textContent = resultNum.toFixed(1);
+
+      if (isWin) {
+        const payout = Math.round(bet * multiplier);
+        state.balance += payout;
+        playWinChime(multiplier >= 5);
+        bigNumEl.className = 'font-mono font-extrabold text-5xl sm:text-7xl tracking-tight text-emerald-400';
+        markerBadge.className = 'px-2 py-0.5 rounded-md bg-emerald-400 text-obsidian-950 font-mono font-extrabold text-[11px] shadow-lg';
+        statusBadge.className = 'mt-2 px-3.5 py-1 rounded-full text-xs font-bold bg-emerald-500/20 border border-emerald-400/50 text-emerald-300';
+        statusBadge.textContent = `MENANG ${multiplier.toFixed(2)}x (+${formatRupiah(payout)})`;
+
+        addHistoryRecord({
+          category: 'GAME',
+          type: 'ROLL',
+          title: `Roll ${state.rollDirection === 'under' ? 'Under' : 'Over'} ${target} (${resultNum.toFixed(2)})`,
+          detail: `Multiplier ${multiplier.toFixed(2)}x`,
+          amount: payout,
+          status: 'Menang'
+        });
+      } else {
+        playLoseTone();
+        bigNumEl.className = 'font-mono font-extrabold text-5xl sm:text-7xl tracking-tight text-rose-400';
+        markerBadge.className = 'px-2 py-0.5 rounded-md bg-rose-500 text-white font-mono font-extrabold text-[11px] shadow-lg';
+        statusBadge.className = 'mt-2 px-3.5 py-1 rounded-full text-xs font-bold bg-rose-500/20 border border-rose-500/40 text-rose-300';
+        statusBadge.textContent = `KALAH (Target ${state.rollDirection === 'under' ? '<' : '>'} ${target})`;
+
+        addHistoryRecord({
+          category: 'GAME',
+          type: 'ROLL',
+          title: `Roll ${state.rollDirection === 'under' ? 'Under' : 'Over'} ${target} (${resultNum.toFixed(2)})`,
+          detail: `Taruhan ${formatRupiah(bet)}`,
+          amount: -bet,
+          status: 'Kalah'
+        });
+      }
+
+      // Add chip to recent rolls bar
+      state.recentRolls.unshift({ num: resultNum.toFixed(2), win: isWin });
+      if (state.recentRolls.length > 8) state.recentRolls.pop();
+      renderRecentRollChips();
+
+      savePersistedState();
+      updateBalanceUI();
+    }
+
+    function renderRecentRollChips() {
+      const container = document.getElementById('recentRollChips');
+      container.innerHTML = state.recentRolls.map(r => `
+        <span class="px-2.5 py-1 rounded-lg font-mono font-bold text-xs flex-shrink-0 ${
+          r.win
+            ? 'bg-emerald-500/20 border border-emerald-400/50 text-emerald-300'
+            : 'bg-obsidian-950 border border-slate-700 text-slate-400'
+        }">${r.num}</span>
+      `).join('');
+    }
+
+    // =========================================================================
+    // CASHIER SYSTEM (DEPOSIT, WITHDRAW, RECEIPT & HISTORY)
+    // =========================================================================
+    const PAYMENT_PROVIDERS = {
+      EWALLET: [
+        { name: 'DANA', number: '0812-8899-6969', holder: 'WAK69 PLATINUM ID' },
+        { name: 'GoPay', number: '0813-7766-6969', holder: 'WAK69 PLATINUM ID' },
+        { name: 'OVO', number: '0857-5544-6969', holder: 'WAK69 PLATINUM ID' },
+        { name: 'ShopeePay', number: '0812-3322-6969', holder: 'WAK69 PLATINUM ID' }
+      ],
+      BANK: [
+        { name: 'Bank BCA', number: '8890-6969-12', holder: 'PT WAK69 PLATINUM' },
+        { name: 'Bank BRI', number: '0341-0100-6969-50', holder: 'PT WAK69 PLATINUM' },
+        { name: 'Bank Mandiri', number: '1320-0069-6988-9', holder: 'PT WAK69 PLATINUM' },
+        { name: 'Bank BNI', number: '0988-6969-44', holder: 'PT WAK69 PLATINUM' }
+      ]
+    };
+
+    function openCashierModal(tab = 'deposit') {
+      const modal = document.getElementById('cashierModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      updateBalanceUI();
+      switchCashierTab(tab);
+    }
+
+    function closeCashierModal() {
+      const modal = document.getElementById('cashierModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function switchCashierTab(tab) {
+      const panes = {
+        deposit: document.getElementById('cashierDepositPane'),
+        withdraw: document.getElementById('cashierWithdrawPane'),
+        history: document.getElementById('cashierHistoryPane')
+      };
+      const tabs = {
+        deposit: document.getElementById('modalTabDeposit'),
+        withdraw: document.getElementById('modalTabWithdraw'),
+        history: document.getElementById('modalTabHistory')
+      };
+
+      Object.keys(panes).forEach(key => {
+        panes[key].classList.toggle('hidden', key !== tab);
+        tabs[key].className = key === tab
+          ? 'h-10 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-gold-gradient text-obsidian-950 transition'
+          : 'h-10 rounded-xl text-xs sm:text-sm font-extrabold uppercase tracking-wider bg-obsidian-800 text-slate-300 hover:text-white transition';
+      });
+
+      if (tab === 'history') renderModalHistory();
+    }
+
+    function selectDepositMethod(method) {
+      state.depositMethod = method;
+      ['QRIS', 'EWALLET', 'BANK'].forEach(m => {
+        const btn = document.getElementById('depMethod' + m);
+        if (m === method) {
+          btn.className = 'dep-method-btn p-2.5 rounded-xl border border-amber-400 bg-amber-500/15 text-amber-300 font-bold text-xs flex flex-col items-center gap-1 transition';
+        } else {
+          btn.className = 'dep-method-btn p-2.5 rounded-xl border border-slate-700 bg-obsidian-950 text-slate-300 font-bold text-xs flex flex-col items-center gap-1 transition';
+        }
+      });
+
+      const qrisBox = document.getElementById('qrisDetailBox');
+      const accBox = document.getElementById('accountDetailBox');
+
+      if (method === 'QRIS') {
+        qrisBox.classList.remove('hidden');
+        accBox.classList.add('hidden');
+        document.getElementById('qrisRefCode').textContent = 'W69-' + Math.floor(100000 + Math.random() * 900000);
+      } else {
+        qrisBox.classList.add('hidden');
+        accBox.classList.remove('hidden');
+        const select = document.getElementById('providerSelect');
+        select.innerHTML = PAYMENT_PROVIDERS[method].map((p, idx) => `<option value="${idx}">${p.name}</option>`).join('');
+        updateProviderInfo();
+      }
+    }
+
+    function updateProviderInfo() {
+      const method = state.depositMethod;
+      if (method === 'QRIS') return;
+      const idx = Number(document.getElementById('providerSelect').value) || 0;
+      const info = PAYMENT_PROVIDERS[method][idx];
+      document.getElementById('providerAccountName').textContent = info.holder;
+      document.getElementById('providerAccountNumber').textContent = info.number;
+    }
+
+    function copyAccountNumber() {
+      const numText = document.getElementById('providerAccountNumber').textContent;
+      const tempInput = document.createElement('input');
+      tempInput.value = numText;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand('copy');
+      document.body.removeChild(tempInput);
+      playTickSound(750);
+      showToast(`Nomor tujuan ${numText} berhasil disalin!`, 'success');
+    }
+
+    function setDepositAmount(amount) {
+      document.getElementById('depositAmountInput').value = amount;
+      playTickSound(580);
+    }
+
+    function submitDeposit() {
+      const baseAmount = Math.floor(Number(document.getElementById('depositAmountInput').value));
+      if (isNaN(baseAmount) || baseAmount < 10000) {
+        showToast('Minimal deposit adalah Rp 10.000', 'error');
+        return;
+      }
+
+      const withBonus = document.getElementById('depositBonusCheck').checked;
+      const bonusAmount = withBonus ? Math.round(baseAmount * 0.1) : 0;
+      const totalAdded = baseAmount + bonusAmount;
+
+      let methodLabel = 'QRIS Instan';
+      if (state.depositMethod !== 'QRIS') {
+        const idx = Number(document.getElementById('providerSelect').value) || 0;
+        methodLabel = PAYMENT_PROVIDERS[state.depositMethod][idx].name;
+      }
+
+      const refId = 'DEP-' + Math.floor(100000 + Math.random() * 900000);
+      state.balance += totalAdded;
+
+      addHistoryRecord({
+        id: refId,
+        category: 'CASHIER',
+        type: 'DEPOSIT',
+        title: `Deposit ${methodLabel}`,
+        detail: withBonus ? `Termasuk Bonus +10% (${formatRupiah(bonusAmount)})` : 'Deposit Reguler',
+        amount: totalAdded,
+        status: 'Berhasil'
+      });
+
+      savePersistedState();
+      updateBalanceUI();
+      playWinChime(true);
+      closeCashierModal();
+
+      // Show Digital Receipt
+      showDigitalReceipt({
+        title: 'DEPOSIT BERHASIL',
+        subtitle: 'Saldo telah masuk ke akun WAK69 Platinum Anda',
+        ref: refId,
+        method: methodLabel,
+        base: formatRupiah(baseAmount),
+        bonus: bonusAmount > 0 ? '+' + formatRupiah(bonusAmount) : null,
+        total: formatRupiah(totalAdded)
+      });
+    }
+
+    function setMaxWithdraw() {
+      document.getElementById('wdAmountInput').value = state.balance;
+    }
+
+    function submitWithdraw() {
+      const method = document.getElementById('wdMethodSelect').value;
+      const accNum = document.getElementById('wdAccountNumInput').value.trim();
+      const accName = document.getElementById('wdAccountNameInput').value.trim();
+      const amount = Math.floor(Number(document.getElementById('wdAmountInput').value));
+      const pin = document.getElementById('wdPinInput').value.trim();
+
+      if (!accNum || accNum.length < 6) {
+        showToast('Masukkan nomor rekening atau e-wallet tujuan yang valid.', 'error');
+        return;
+      }
+      if (!accName) {
+        showToast('Masukkan nama pemilik rekening tujuan.', 'error');
+        return;
+      }
+      if (isNaN(amount) || amount < 25000) {
+        showToast('Minimal penarikan (Withdraw) adalah Rp 25.000', 'error');
+        return;
+      }
+      if (amount > state.balance) {
+        showToast('Saldo tidak mencukupi untuk penarikan tersebut.', 'error');
+        return;
+      }
+      if (pin !== '123456') {
+        showToast('PIN Keamanan salah! Gunakan PIN Demo: 123456', 'error');
+        return;
+      }
+
+      const refId = 'WD-' + Math.floor(100000 + Math.random() * 900000);
+      state.balance -= amount;
+
+      addHistoryRecord({
+        id: refId,
+        category: 'CASHIER',
+        type: 'WITHDRAW',
+        title: `Withdraw ke ${method}`,
+        detail: `${accNum} (${accName.toUpperCase()})`,
+        amount: -amount,
+        status: 'Berhasil'
+      });
+
+      savePersistedState();
+      updateBalanceUI();
+      playWinChime(false);
+      closeCashierModal();
+
+      showDigitalReceipt({
+        title: 'WITHDRAW DIPROSES',
+        subtitle: `Dana dikirim ke ${method} (${accNum})`,
+        ref: refId,
+        method: `${method} • ${accName.toUpperCase()}`,
+        base: formatRupiah(amount),
+        bonus: null,
+        total: formatRupiah(amount)
+      });
+    }
+
+    function showDigitalReceipt({ title, subtitle, ref, method, base, bonus, total }) {
+      document.getElementById('receiptTitle').textContent = title;
+      document.getElementById('receiptSubtitle').textContent = subtitle;
+      document.getElementById('recRef').textContent = ref;
+      document.getElementById('recMethod').textContent = method;
+      document.getElementById('recBase').textContent = base;
+      const bonusRow = document.getElementById('recBonusRow');
+      if (bonus) {
+        bonusRow.classList.remove('hidden');
+        document.getElementById('recBonus').textContent = bonus;
+      } else {
+        bonusRow.classList.add('hidden');
+      }
+      document.getElementById('recTotal').textContent = total;
+
+      const modal = document.getElementById('receiptModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeReceiptModal() {
+      const modal = document.getElementById('receiptModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // TRANSACTION & GAME HISTORY RENDERING
+    // =========================================================================
+    function addHistoryRecord(item) {
+      const entry = {
+        id: item.id || 'TX-' + Math.floor(100000 + Math.random() * 900000),
+        time: formatTimeNow(),
+        category: item.category,
+        type: item.type,
+        title: item.title,
+        detail: item.detail,
+        amount: item.amount,
+        status: item.status
+      };
+      state.history.unshift(entry);
+      if (state.history.length > 50) state.history.pop();
+      renderInlineHistory();
+    }
+
+    function setHistoryFilter(filter) {
+      state.historyFilter = filter;
+      document.querySelectorAll('.history-filter-btn').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'history-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-400 text-obsidian-950';
+        } else {
+          btn.className = 'history-filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-obsidian-800 text-slate-300 hover:text-white';
+        }
+      });
+      renderInlineHistory();
+    }
+
+    function renderInlineHistory() {
+      const tbody = document.getElementById('inlineHistoryBody');
+      const filtered = state.history.filter(item => {
+        if (state.historyFilter === 'ALL') return true;
+        return item.category === state.historyFilter;
+      }).slice(0, 12);
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500 text-xs">Belum ada catatan aktivitas pada kategori ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(item => {
+        const isPositive = item.amount > 0;
+        const amountClass = isPositive ? 'text-emerald-400' : 'text-rose-400';
+        const amountPrefix = isPositive ? '+' : '-';
+        let badgeClass = 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30';
+        if (item.status === 'Kalah') badgeClass = 'bg-rose-500/15 text-rose-300 border-rose-500/30';
+        if (item.type === 'WITHDRAW') badgeClass = 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+
+        return `
+          <tr class="hover:bg-obsidian-800/40 transition">
+            <td class="py-2.5 px-3 font-mono text-xs text-slate-400 whitespace-nowrap">${item.time}</td>
+            <td class="py-2.5 px-3 font-semibold text-white whitespace-nowrap">${item.title}</td>
+            <td class="py-2.5 px-3 text-slate-400 text-xs">${item.detail}</td>
+            <td class="py-2.5 px-3 text-right font-mono font-bold whitespace-nowrap ${amountClass}">
+              ${amountPrefix}${formatRupiah(Math.abs(item.amount))}
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${badgeClass}">${item.status}</span>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function renderModalHistory() {
+      const list = document.getElementById('modalHistoryList');
+      if (state.history.length === 0) {
+        list.innerHTML = `<div class="py-8 text-center text-xs text-slate-500">Belum ada riwayat transaksi.</div>`;
+        return;
+      }
+      list.innerHTML = state.history.slice(0, 30).map(item => {
+        const isPos = item.amount > 0;
+        return `
+          <div class="p-3 rounded-xl bg-obsidian-950 border border-slate-800 flex items-center justify-between gap-2">
+            <div>
+              <div class="text-xs font-bold text-white">${item.title}</div>
+              <div class="text-[11px] text-slate-400">${item.time} • ${item.detail}</div>
+            </div>
+            <div class="text-right">
+              <div class="font-mono font-bold text-xs ${isPos ? 'text-emerald-400' : 'text-rose-400'}">
+                ${isPos ? '+' : '-'}${formatRupiah(Math.abs(item.amount))}
+              </div>
+              <div class="text-[10px] font-semibold text-slate-400">${item.status}</div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function clearAllHistory() {
+      state.history = [];
+      savePersistedState();
+      renderInlineHistory();
+      renderModalHistory();
+      showToast('Riwayat transaksi telah dibersihkan.', 'info');
+    }
+
+    // QRIS Countdown Timer Loop
+    setInterval(() => {
+      if (state.qrisSecondsLeft > 0) {
+        state.qrisSecondsLeft--;
+      } else {
+        state.qrisSecondsLeft = 899;
+      }
+      const mins = String(Math.floor(state.qrisSecondsLeft / 60)).padStart(2, '0');
+      const secs = String(state.qrisSecondsLeft % 60).padStart(2, '0');
+      const timerEl = document.getElementById('qrisTimer');
+      if (timerEl) timerEl.textContent = `${mins}:${secs}`;
+    }, 1000);
+
+    // =========================================================================
+    // INITIALIZATION
+    // =========================================================================
+    window.addEventListener('resize', () => {
+      if (state.activeGame === 'spin') resizeWheelCanvas();
+    });
+
+    window.onload = function () {
+      loadPersistedState();
+      updateBalanceUI();
+      resizeWheelCanvas();
+      updateRollCalculations();
+      renderInlineHistory();
+    };
+  </script>
+</body>
+</html>
